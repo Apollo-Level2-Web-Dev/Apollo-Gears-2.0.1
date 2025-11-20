@@ -15,8 +15,6 @@ export async function proxy(req: NextRequest) {
         process.env.JWT_ACCESS_SECRET!
       ) as JwtPayload;
       userRole = decode.role as string;
-
-      console.log(decode);
     } catch (error) {
       const res = NextResponse.redirect(new URL("/login", req.url));
       res.cookies.delete("accessToken");
@@ -28,7 +26,7 @@ export async function proxy(req: NextRequest) {
   const isPublic = publicRoutes.some((r) => pathname.startsWith(r));
 
   if (accessToken && ["/login", "/signup"].includes(pathname)) {
-    return NextResponse.redirect("/");
+    return NextResponse.redirect(new URL("/", req.url));
   }
 
   if (!isPublic && !accessToken) {

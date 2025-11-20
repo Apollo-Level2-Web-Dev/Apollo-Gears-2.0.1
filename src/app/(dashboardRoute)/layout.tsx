@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import Sidebar from "./_dashboardComponents/components/Sidebar";
+import Providers from "./_dashboardComponents/config/providers";
 import { roleComponentMap } from "./_dashboardComponents/config/roleMap";
 import { sidebarMenus } from "./_dashboardComponents/config/sidebaMenus";
 
@@ -26,7 +27,9 @@ export default function DashboardLayout({
     <div className="flex min-h-screen bg-gray-50">
       <Sidebar role="admin" items={sidebarItems}></Sidebar>
       <main className="flex-1 p-6">
-        <div className="mt-6">{ActiveComponent}</div>
+        <div className="mt-6">
+          <Providers>{ActiveComponent}</Providers>
+        </div>
       </main>
     </div>
   );

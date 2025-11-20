@@ -5,5 +5,8 @@ export const sidebarMenus = {
   ],
   driver: [{ label: "diver home", href: "/driver-dashboard" }],
 
-  admin: [{ label: "admin home", href: "/admin-dashboard" }],
+  admin: [
+    { label: "admin home", href: "/admin-dashboard" },
+    { label: "Cars", href: "/admin-dashboard/cars" },
+  ],
 } as const;

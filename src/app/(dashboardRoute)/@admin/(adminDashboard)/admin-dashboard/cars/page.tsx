@@ -1,17 +1,23 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import useSWR from "swr";
 
-export default async function CarsPage() {
-  const cars = [
-    { id: 1, name: "Toyota Prius", model: "2020" },
-    { id: 2, name: "Honda Civic", model: "2021" },
-  ];
+export default function CarsPage() {
+  const { data: cars, error, isLoading, mutate } = useSWR("/cars");
 
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold mb-4">Cars List</h1>
-
+      <Link
+        href={`/admin-dashboard/cars/(.)create-car`}
+        className="text-blue-600 underline"
+      >
+        <Button>crete car</Button>
+      </Link>
       <ul className="space-y-3">
-        {cars.map((car) => (
+        {cars?.map((car:any) => (
           <li
             key={car.id}
             className="p-4 bg-white rounded shadow flex justify-between"
@@ -22,12 +28,6 @@ export default async function CarsPage() {
             </div>
 
             {/* Modal Link */}
-            <Link
-              href={`/admin-dashboard/cars/(..)${car.id}`}
-              className="text-blue-600 underline"
-            >
-              View
-            </Link>
           </li>
         ))}
       </ul>

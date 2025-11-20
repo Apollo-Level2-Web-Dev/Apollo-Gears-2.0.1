@@ -1,9 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use server";
-
 import { cookies } from "next/headers";
 
-export async function loginAction(preState: any, fromData: any) {
+interface LoginResponse {
+  success: boolean;
+  message?: string;
+  user?: any;
+}
+
+export async function loginAction(
+  preState: any,
+  fromData: any
+): Promise<LoginResponse> {
   try {
     const email = fromData.get("email");
     const password = fromData.get("password");
@@ -57,6 +65,7 @@ export async function loginAction(preState: any, fromData: any) {
       message: "Logged in successfully",
     };
   } catch (error) {
-    return error
+    console.log(error)
+    return { success: false, message: "An unexpected error occurred" };
   }
 }
